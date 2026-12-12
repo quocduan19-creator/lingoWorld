@@ -12,3 +12,6 @@ Normal development: add `index.html` that loads `/src/main.tsx` and `src/styles.
 The AI Tutor runs in demo mode (scripted replies). Plug a real model into the `TutorEngine` interface in `tutor.ts`.
 
 Legacy, unused files from an earlier iteration: `lib.ts`, `quiz.tsx`, `pages_study.tsx`, `charts.tsx`.
+
+## Install on iPhone / Android (PWA)
+Deployed by GitHub Pages (`.github/workflows/pages.yml`). Open the site in Safari, tap Share, then "Add to Home Screen".

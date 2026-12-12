@@ -40,5 +40,12 @@ const head = `<title>LingoWorld</title>
 const body = `<div id="root"></div>\n<script>${code}</script>`;
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/fragment.html'), `${head}\n${body}\n`);
-fs.writeFileSync(path.join(root, 'dist/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${head}</head><body>${body}</body></html>`);
+// Standalone page = installable PWA (iOS "Add to Home Screen", Android "Install app").
+const pwaHead = `<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#6C4DF6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LingoWorld"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>`;
+const sw = `<script>if('serviceWorker' in navigator && location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>`;
+fs.writeFileSync(path.join(root, 'dist/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${pwaHead}${head}</head><body>${body}${sw}</body></html>`);
+for (const f of fs.readdirSync(path.join(root, 'pwa'))) fs.copyFileSync(path.join(root, 'pwa', f), path.join(root, 'dist', f));
 console.log('js', (code.length / 1024).toFixed(0) + 'KB', 'css', (out.code.length / 1024).toFixed(0) + 'KB');

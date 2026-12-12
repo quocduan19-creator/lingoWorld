@@ -1,0 +1,16 @@
+{
+  "name": "LingoWorld",
+  "short_name": "LingoWorld",
+  "description": "Learn Languages. Explore the World.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F4FF",
+  "theme_color": "#6C4DF6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
